@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-000446-220E-ErdosPlanarDistanceMinimizersEventuallyNonunique",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b5471e7476c3a34cbe9414e3453e1c77fd169416070b73b3f158ef90502686b5",
+      "source": {
+        "revision": "8841414cb202afab6b165ef1ae087bac6d02d0f5",
+        "path": "README.md",
+        "sha256": "ce3c04bcfac90089c4cf6132efd9980e4bd456465ae209869106912050086227",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Item 4, pp. 170–171, final question on p. 171. Erdős Problems No. 91.",
+        "prior_credit": "Paul Erdős posed the eventual question and credited Gy. Hegyi for the nine-point construction. Erdős and Peter Fishburn established the relevant small-distance bounds and configurations. Zoltán Kovács gave a separate proof of the five-point observation. Linmiao Xu’s pinned Lean package includes small-case proofs and a natural-density-one result."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a finite set $A\\subset\\mathbb{R}^2$, let $D(A)$ be the number of distinct Euclidean distances between different points of $A$. An $n$-point set is optimal if its value of $D$ is minimum among all $n$-point sets in the plane.\n\nIs it true that for every sufficiently large integer $n$ there exist two optimal $n$-point sets that are not similar?",
+          "title": "Erdős’s question on eventual nonuniqueness of planar distinct-distance minimizers",
+          "value": "A closed target captures whether extremizers for planar distinct distances eventually occupy at least two similarity classes for every cardinality. It supports verification of either an eventual nonuniqueness proof or a proof of arbitrarily large cardinalities with a unique minimizer up to similarity."
+        },
+        "zh": {
+          "statement": "对有限点集 $A\\subset\\mathbb{R}^2$，记 $D(A)$ 为 $A$ 中不同点所确定的欧氏距离的种数。若一个 $n$ 点集的 $D$ 值在所有平面 $n$ 点集中最小，就称它为最优点集。\n\n是否存在整数阈值 $N$，使得对每个 $n\\ge N$，都有两个互不相似的最优 $n$ 点集？",
+          "title": "埃尔德什关于平面最少不同距离构型最终不唯一的问题",
+          "value": "封闭命题刻画平面不同距离数的最优构型是否从某个点数起始终至少有两个相似类。可以据此验证最终不唯一的证明，或验证存在任意大的点数使最优构型在相似意义下唯一的证明。"
+        }
+      }
+    }
+  }
 }
