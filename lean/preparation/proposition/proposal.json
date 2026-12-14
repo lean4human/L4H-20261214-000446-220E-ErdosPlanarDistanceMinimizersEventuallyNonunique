@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite set $A\\subset\\mathbb{R}^2$, let $D(A)$ be the number of distinct Euclidean distances between different points of $A$.",
+      "id": "distance-count",
+      "lean_fragment": "let Plane := EuclideanSpace ℝ (Fin 2)\nletI : DecidableEq ℝ := Classical.decEq ℝ\nlet distanceCount : Finset Plane → ℕ :=\n  fun A => (A.offDiag.image (fun p : Plane × Plane => dist p.1 p.2)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "若一个 $n$ 点集的 $D$ 值在所有平面 $n$ 点集中最小，就称它为最优点集。",
+      "id": "global-optimality",
+      "lean_fragment": "let optimal : ℕ → Finset Plane → Prop :=\n  fun n A => A.card = n ∧\n    ∀ C : Finset Plane, C.card = n → distanceCount A ≤ distanceCount C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two finite sets are similar when a bijection of the whole plane, multiplying all distances by the same factor $c>0$, sends one set onto the other. Similarities may reverse orientation.",
+      "id": "similarity",
+      "lean_fragment": "∃ f : DilationEquiv Plane Plane,\n      Set.image (fun x : Plane => f x) (A : Set Plane) = (B : Set Plane)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在整数阈值 $N$，使得对每个 $n\\ge N$，都有两个互不相似的最优 $n$ 点集？",
+      "id": "uniform-threshold",
+      "lean_fragment": "∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n  ∃ A B : Finset Plane, optimal n A ∧ optimal n B ∧\n    ¬ (∃ f : DilationEquiv Plane Plane,\n      Set.image (fun x : Plane => f x) (A : Set Plane) = (B : Set Plane))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist two optimal $n$-point sets that are not similar",
+      "id": "two-minimizers",
+      "lean_fragment": "∃ A B : Finset Plane, optimal n A ∧ optimal n B ∧\n    ¬ (∃ f : DilationEquiv Plane Plane,\n      Set.image (fun x : Plane => f x) (A : Set Plane) = (B : Set Plane))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7b99e5e1fa68cb5026f7f17c14ff430e34ea0f0c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement makes the threshold and the comparison with every planar set of the same cardinality explicit. It supports a proof of eventual nonuniqueness or a disproof by arbitrarily large cardinalities with a unique optimal shape up to similarity.",
+      "credit": "Paul Erdős posed the question and credited Gy. Hegyi with a second nine-point construction. Erdős and Peter Fishburn established small-case bounds and classifications. Zoltán Kovács gave a separate proof of the five-point uniqueness result. Linmiao Xu formalized several small cases and proved a natural-density-one result.",
+      "motivation": "Two configurations can attain the same minimum number of distinct distances while having different shapes. Erdős asked whether this multiplicity must occur at every sufficiently large number of points.",
+      "statement": "For a finite set $A\\subset\\mathbb{R}^2$, let $D(A)$ be the number of distinct Euclidean distances between different points of $A$. An $n$-point set is optimal if its value of $D$ is minimum among all $n$-point sets in the plane.\n\nIs it true that for every sufficiently large integer $n$ there exist two optimal $n$-point sets that are not similar?",
+      "title": "Erdős’s question on eventual nonuniqueness of planar distinct-distance minimizers"
+    },
+    "zh": {
+      "contribution": "Lean 命题写明了统一的点数阈值，以及最优构型和所有同点数平面点集的比较。证明可以确认最终不唯一，否证可以确认存在任意大的点数使最优构型在相似意义下唯一。",
+      "credit": "保罗·埃尔德什提出此问，并把第二种九点构型归功于 Gy. Hegyi。埃尔德什与彼得·菲什伯恩证明了若干小点数的界和分类。佐尔坦·科瓦奇另证了五点情形的唯一性。Linmiao Xu形式化了若干小点数结论，并证明了自然密度为一的结论。",
+      "motivation": "形状不同的平面点集可以达到相同的最少距离种数。埃尔德什问的是，点数足够大以后，每个点数是否都会出现这种情形。",
+      "statement": "对有限点集 $A\\subset\\mathbb{R}^2$，记 $D(A)$ 为 $A$ 中不同点所确定的欧氏距离的种数。若一个 $n$ 点集的 $D$ 值在所有平面 $n$ 点集中最小，就称它为最优点集。\n\n是否存在整数阈值 $N$，使得对每个 $n\\ge N$，都有两个互不相似的最优 $n$ 点集？",
+      "title": "埃尔德什关于平面最少不同距离构型最终不唯一的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-000446-220E-ErdosPlanarDistanceMinimizersEventuallyNonunique",
+  "review_scope": {
+    "boundary_cases": "零点和一点的异点对为空，距离种数为零，最优构型各自只有一个相似类。固定点数的唯一性即使成立，也可被题中的存在阈值排除在要求以外。",
+    "correspondence": {
+      "conclusion": "一个统一阈值之后，每个点数分别有两个互不相似的最优点集。其经典否定给出任意大的点数，在这些点数上所有最优点集互相相似。",
+      "correspondence": "原文 n > n₀ 与 Lean 的 N ≤ n 相差一个可平移的整数阈值。任意同点数候选的距离数是自然数，其非空值集达到最小元。这样可以把直接比较写法与 Formal Conjectures 的最小值和 ¬ UniqueMinimizer 等价地互译。",
+      "definitions": "用有限点集表示互异的实平面点。offDiag 给出点集内的异点对，image 去重后计数。逐一比较所有同点数点集定义最优性。整个平面的 DilationEquiv 以一个正比例缩放距离，集合像相等表达恰好映到另一点集。",
+      "hypotheses": "两个见证在同一个点数 n 下分别取到全平面最小值。只有点数和通常的欧氏度量是实质约束，允许共线和反射。",
+      "reviewer": "site-review-Db-G5FmkczM9l40WCSIPIDh6yHB4z3WIxh8xVSGGYuw",
+      "scope": "覆盖第 171 页最终的是非问。第 170 页逐个点数的分类、式 (9) 对最小值的渐近估计和索引中猜测可能有许多构型的附语，均属于不同范围。",
+      "source_statement": "Paul Erdős 的 1987 年会议论文集文章第 4 项在印刷页 170 定义 g(n) 并引入相似意义下的唯一性，印刷页 171 末问能否从某个阈值起始终以多种方式达到 g(n)。所录的是这个末问，对应 Erdős Problems 第 91 题。"
+    },
+    "dependencies": "冻结命题仅使用 Mathlib 的欧氏空间、有限集运算、距离和伸缩等价定义。两种语言的题面和假设共 19 处行内公式均由指定 KaTeX 0.19.1 严格解析。Lean 核验及准入回执由题仓 CI 产生。",
+    "domains": "Plane 为 EuclideanSpace ℝ (Fin 2)，点集为 Finset Plane，距离为实数，点数和距离种数为自然数。题面采用整数点数的通常说法，有效点数非负，因而可取自然数阈值。",
+    "nonvacuity": "每个自然数 n 都可沿横轴选取 n 个互异点。候选距离种数构成非空自然数集，其最小值来自某个实际候选。每个阈值之后也始终有可检验的点数。",
+    "preparer": "site-publication-7b99e5e1fa68cb5026f7f17c14ff430e34ea0f0c",
+    "reviewer": "site-review-Db-G5FmkczM9l40WCSIPIDh6yHB4z3WIxh8xVSGGYuw",
+    "source_sha256": "7df0e760a72e145be1651de7bcb374140d0a04cb0f2afcb763b35b081b9b2820",
+    "target_digest": "b5471e7476c3a34cbe9414e3453e1c77fd169416070b73b3f158ef90502686b5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Item 4, pp. 170–171, final question on p. 171. Erdős Problems No. 91.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the eventual question and credited Gy. Hegyi for the nine-point construction. Erdős and Peter Fishburn established the relevant small-distance bounds and configurations. Zoltán Kovács gave a separate proof of the five-point observation. Linmiao Xu’s pinned Lean package includes small-case proofs and a natural-density-one result.",
+    "revision": "7b99e5e1fa68cb5026f7f17c14ff430e34ea0f0c",
+    "sha256": "7df0e760a72e145be1651de7bcb374140d0a04cb0f2afcb763b35b081b9b2820"
+  },
+  "source_digest": "7df0e760a72e145be1651de7bcb374140d0a04cb0f2afcb763b35b081b9b2820",
+  "sources": {
+    "README.md": {
+      "sha256": "7df0e760a72e145be1651de7bcb374140d0a04cb0f2afcb763b35b081b9b2820"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet Plane := EuclideanSpace ℝ (Fin 2)\nletI : DecidableEq ℝ := Classical.decEq ℝ\nlet distanceCount : Finset Plane → ℕ :=\n  fun A => (A.offDiag.image (fun p : Plane × Plane => dist p.1 p.2)).card\nlet optimal : ℕ → Finset Plane → Prop :=\n  fun n A => A.card = n ∧\n    ∀ C : Finset Plane, C.card = n → distanceCount A ≤ distanceCount C\n∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n  ∃ A B : Finset Plane, optimal n A ∧ optimal n B ∧\n    ¬ (∃ f : DilationEquiv Plane Plane,\n      Set.image (fun x : Plane => f x) (A : Set Plane) = (B : Set Plane))\n)\n",
+    "state": "preparing",
+    "target_digest": "b5471e7476c3a34cbe9414e3453e1c77fd169416070b73b3f158ef90502686b5"
+  },
+  "target_id": "proposition"
+}

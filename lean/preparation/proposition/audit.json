@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零点和一点时 offDiag 为空。异点的欧氏距离为正，任意点到自身的零距离未进入像集。",
+      "clause": "distance-count",
+      "conclusion": "像集的 card 正是距离种数。同一无向点对的正反顺序产生同一个实数，因而只计一次。",
+      "definitions": "EuclideanSpace ℝ (Fin 2) 给出二维实欧氏空间。offDiag 表达两个点同属 A 且互异，image 表达距离值去重。",
+      "dependencies": "依赖 Mathlib 的 EuclideanSpace、Finset.offDiag、Finset.image、Finset.card 与 dist。经典实数判等只用于构成像集。",
+      "hypotheses": "Finset 保证点集有限且元素互异，dist 使用通常的欧氏度量。共线点集与格点之外的点集都属于定义域。",
+      "nonvacuity": "任取两个不同的平面点会得到两个方向的点对，但像集只含一个距离值，故距离数为一。",
+      "quantifiers": "任取一个平面有限点集 A，遍历 A 中所有两个不同点形成的有序对，再对得到的距离值取像集。",
+      "scope_and_credit": "对应 Erdős 1987 年第 4 项第 170 页的 D。中文稿中不同点、欧氏距离以及距离种数给出了相同的计数对象。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对其他点数的 C，蕴含前件不成立。对 C = A 则必有自反比较，故定义与同一个最优点集相容。",
+      "clause": "global-optimality",
+      "conclusion": "该谓词既保证候选有指定点数，也保证它达到全局最小值。允许多个候选距离数相等并同时最优。",
+      "definitions": "optimal n A 同时要求 A.card = n 以及 A 的距离种数小于或等于每一个同规模候选的距离种数。",
+      "dependencies": "使用有限集基数和自然数次序。与固定上游声明的 sInf 写法对照时，候选非空和最小值可达提供等价所需前提。",
+      "hypotheses": "A 和参照点集 C 使用同一个平面与距离数函数。最优性不附加格点、一般位置、边长或构型条件。",
+      "nonvacuity": "横轴上的前 n 个整数坐标点是可行候选。距离种数取值于自然数，取非空值集的最小元即可选到一个实际最优点集。",
+      "quantifiers": "给定点数 n 和候选 A，比较变量 C 遍历全部平面有限点集。仅当 C.card 等于该 n 时要求比较。",
+      "scope_and_credit": "对应原文第 170 页对 g(n) 及达到 g(n) 的点集的刻画。中英文均把比较范围限定在相同点数的全平面候选。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "恒等映射见证每个有限点集与自身相似。反射的比例为一，也满足伸缩等价，所以不会被误算成另一相似类。",
+      "clause": "similarity",
+      "conclusion": "Set.image 与 B 的集合相等给出恰好映到 B。外层否定排除每一种满足该等式的全平面相似变换。",
+      "definitions": "DilationEquiv 结合双射和固定的非零非负距离比例。在实欧氏度量下比例为正，且扩展距离的伸缩律与实距离的伸缩律等价。",
+      "dependencies": "使用固定资料中 Mathlib 的 DilationEquiv 结构、正伸缩比例和 Finset 到 Set 的强制转换，转换前后的点集成员一致。",
+      "hypotheses": "映射定义在整个实欧氏平面，其目标也是整个平面。定义未要求保持定向，故反射等距映射和其他相似变换都可用。",
+      "nonvacuity": "恒等、平移、反射和均匀缩放都提供合法映射。正比例保留归一化的距离值及其数目，相似的排除对具体构型有可比较内容。",
+      "quantifiers": "对选定的 A、B，存在量词遍历所有从平面到自身的伸缩等价。一个映射使用同一比例作用于全平面所有点对。",
+      "scope_and_credit": "对应原文第 170 页的 up to similarity。冻结中文稿的整个平面双射及允许反射，与英文假设和 Lean 类型三者一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "原文严格不等式 n > n₀ 可改用 N = n₀ + 1，反向可选择严格阈值 N。本题中的有限个小反例可以被提高阈值排除。",
+      "clause": "uniform-threshold",
+      "conclusion": "证明给出一个完整尾部。经典否定对每个阈值都给出一个不低于它的点数，使所有最优点集相似。",
+      "definitions": "将最优性和不相似性的合取作为每个 n 的谓词。存在阈值且此后总成立正是自然数 atTop 上的 eventually。",
+      "dependencies": "阈值范围使用自然数的离散序。与固定 Formal Conjectures 中的 atTop 最终量词和经典量词对偶直接对应。",
+      "hypotheses": "每个进行检验的点数都满足 N ≤ n。任取阈值之上的点数，平面及距离数的定义均与该阈值之前相同。",
+      "nonvacuity": "对每个自然数阈值，阈值自身和之后的任意更大自然数都存在。每个这样的 n 也有实际可行的平面点集。",
+      "quantifiers": "先存在单个自然数阈值 N，再全称要求每个 n ≥ N，最后才选依赖该 n 的两个有限点集见证。",
+      "scope_and_credit": "对应 Erdős 1987 年第 171 页的末问。Xu 的密度结论量化的是截断区间上的比例极限，允许无界稀疏例外。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "即使 Lean 未另写 A ≠ B，恒等伸缩等价已经保证 A = B 时末项不成立。翻转或缩放得到的同类点集也不构成一对见证。",
+      "clause": "two-minimizers",
+      "conclusion": "得到至少两个最优相似类。若点数 n 下没有这样的组合，则任取两个最优点集必相似，而最优点集存在确保恰有一个相似类。",
+      "definitions": "optimal n A 与 optimal n B 保证同点数和各自达到相同的最小距离数。否定相似等价存在表达这两个构型处于不同相似类。",
+      "dependencies": "依赖同点数最优性定义、相似关系的自反性和经典量词否定。由这些事实可把两见证写法与上游 ¬ UniqueMinimizer 互译。",
+      "hypotheses": "两个见证都必须达到全局最小。平面、尺度允许范围及点数对 A 与 B 相同，没有额外的指定见证。",
+      "nonvacuity": "四点时正方形和共边的两个等边三角形的四个顶点形成两个可行最优类。这个固定点数的例子检验了条件的内容。",
+      "quantifiers": "每个符合阈值的 n 分别选取 A 与 B。两个最优性谓词各自全称比较同点数候选，最后排除所有把 A 映为 B 的相似。",
+      "scope_and_credit": "与索引第 91 题中至少两个构型相符。Erdős 所记 Hegyi 的九点构型和 Xu 的四个固定点数结论各有有限适用范围。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8ec77e6cfe54796df1fcffc9232feecf2cf351a6da36984164ce6d38a0d4ff07",
+  "repository": "lean4human/L4H-20261214-000446-220E-ErdosPlanarDistanceMinimizersEventuallyNonunique",
+  "reviewer_operation": "site-review-Db-G5FmkczM9l40WCSIPIDh6yHB4z3WIxh8xVSGGYuw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结稿复述了 Erdős 1987 年原文第 4 项的最终问题。扫描件第 4 页即印刷页 170，从 n 个互异平面点和不同距离数 D 定义 g(n)，并以 up to similarity 指定等价关系。扫描件第 5 页即印刷页 171，原问是 “Is it true that for n > n₀, g(n) can always be implemented in more than one way?” 随后的句子说明作者当时没有解决办法。第 170 页的逐点数分类问、式 (9) 的距离数界、九点例子以及此前对 n > 5 的猜测各有更宽或更窄的范围。Erdős Problems 第 91 题把末问复述为充分大 n 上至少两个不相似构型。固定 Formal Conjectures 提交 9bc65daced6ad17f08f3fada894af359ce75c38b 的 erdos_91 用 atTop 上的 ¬ UniqueMinimizer 表达同一尾部条件，定理体是 sorry。冻结 Lean 对每个 n 直接量化全体同点数候选，等价于达到其已存在的自然数最小值。肯定方向回答尾部上逐点数的非唯一性，否定方向给出无界的唯一点数，两种方向均完整回答末问。Linmiao Xu 的有限点数结论和密度一定理覆盖部分范围，密度一允许仍有无限多个例外。管理稿的 research-paper、open-question、离散几何及 Erdős 问题分类，以及以 Paul Erdős 为作者的 open-question 登记，与所选原文相符。",
+  "source_digest": "7df0e760a72e145be1651de7bcb374140d0a04cb0f2afcb763b35b081b9b2820",
+  "target_id": "proposition"
+}
