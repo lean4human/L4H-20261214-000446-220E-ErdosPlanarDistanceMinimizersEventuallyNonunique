@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b5471e7476c3a34cbe9414e3453e1c77fd169416070b73b3f158ef90502686b5",
-      "source": {
-        "revision": "7b99e5e1fa68cb5026f7f17c14ff430e34ea0f0c",
-        "path": "README.md",
-        "sha256": "7df0e760a72e145be1651de7bcb374140d0a04cb0f2afcb763b35b081b9b2820",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Item 4, pp. 170–171, final question on p. 171. Erdős Problems No. 91.",
-        "prior_credit": "Paul Erdős posed the eventual question and credited Gy. Hegyi for the nine-point construction. Erdős and Peter Fishburn established the relevant small-distance bounds and configurations. Zoltán Kovács gave a separate proof of the five-point observation. Linmiao Xu’s pinned Lean package includes small-case proofs and a natural-density-one result."
-      },
       "reading": {
         "en": {
           "statement": "For a finite set $A\\subset\\mathbb{R}^2$, let $D(A)$ be the number of distinct Euclidean distances between different points of $A$. An $n$-point set is optimal if its value of $D$ is minimum among all $n$-point sets in the plane.\n\nIs it true that for every sufficiently large integer $n$ there exist two optimal $n$-point sets that are not similar?",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于平面最少不同距离构型最终不唯一的问题",
           "value": "封闭命题刻画平面不同距离数的最优构型是否从某个点数起始终至少有两个相似类。可以据此验证最终不唯一的证明，或验证存在任意大的点数使最优构型在相似意义下唯一的证明。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "零点和一点的异点对为空，距离种数为零，最优构型各自只有一个相似类。固定点数的唯一性即使成立，也可被题中的存在阈值排除在要求以外。",
+        "correspondence": {
+          "conclusion": "一个统一阈值之后，每个点数分别有两个互不相似的最优点集。其经典否定给出任意大的点数，在这些点数上所有最优点集互相相似。",
+          "correspondence": "原文 n > n₀ 与 Lean 的 N ≤ n 相差一个可平移的整数阈值。任意同点数候选的距离数是自然数，其非空值集达到最小元。这样可以把直接比较写法与 Formal Conjectures 的最小值和 ¬ UniqueMinimizer 等价地互译。",
+          "definitions": "用有限点集表示互异的实平面点。offDiag 给出点集内的异点对，image 去重后计数。逐一比较所有同点数点集定义最优性。整个平面的 DilationEquiv 以一个正比例缩放距离，集合像相等表达恰好映到另一点集。",
+          "hypotheses": "两个见证在同一个点数 n 下分别取到全平面最小值。只有点数和通常的欧氏度量是实质约束，允许共线和反射。",
+          "reviewer": "site-review-Db-G5FmkczM9l40WCSIPIDh6yHB4z3WIxh8xVSGGYuw",
+          "scope": "覆盖第 171 页最终的是非问。第 170 页逐个点数的分类、式 (9) 对最小值的渐近估计和索引中猜测可能有许多构型的附语，均属于不同范围。",
+          "source_statement": "Paul Erdős 的 1987 年会议论文集文章第 4 项在印刷页 170 定义 g(n) 并引入相似意义下的唯一性，印刷页 171 末问能否从某个阈值起始终以多种方式达到 g(n)。所录的是这个末问，对应 Erdős Problems 第 91 题。"
+        },
+        "dependencies": "冻结命题仅使用 Mathlib 的欧氏空间、有限集运算、距离和伸缩等价定义。两种语言的题面和假设共 19 处行内公式均由指定 KaTeX 0.19.1 严格解析。Lean 核验及准入回执由题仓 CI 产生。",
+        "domains": "Plane 为 EuclideanSpace ℝ (Fin 2)，点集为 Finset Plane，距离为实数，点数和距离种数为自然数。题面采用整数点数的通常说法，有效点数非负，因而可取自然数阈值。",
+        "evidence": {
+          "audit_sha256": "c07c8370aec865f646757c665c162513dbbf0fbbc5b404e8a1227d3d4006f1ac",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8ec77e6cfe54796df1fcffc9232feecf2cf351a6da36984164ce6d38a0d4ff07"
+        },
+        "nonvacuity": "每个自然数 n 都可沿横轴选取 n 个互异点。候选距离种数构成非空自然数集，其最小值来自某个实际候选。每个阈值之后也始终有可检验的点数。",
+        "preparer": "site-publication-7b99e5e1fa68cb5026f7f17c14ff430e34ea0f0c",
+        "reviewer": "site-review-Db-G5FmkczM9l40WCSIPIDh6yHB4z3WIxh8xVSGGYuw",
+        "source_sha256": "7df0e760a72e145be1651de7bcb374140d0a04cb0f2afcb763b35b081b9b2820",
+        "target_digest": "b5471e7476c3a34cbe9414e3453e1c77fd169416070b73b3f158ef90502686b5"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Item 4, pp. 170–171, final question on p. 171. Erdős Problems No. 91.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the eventual question and credited Gy. Hegyi for the nine-point construction. Erdős and Peter Fishburn established the relevant small-distance bounds and configurations. Zoltán Kovács gave a separate proof of the five-point observation. Linmiao Xu’s pinned Lean package includes small-case proofs and a natural-density-one result.",
+        "revision": "7b99e5e1fa68cb5026f7f17c14ff430e34ea0f0c",
+        "sha256": "7df0e760a72e145be1651de7bcb374140d0a04cb0f2afcb763b35b081b9b2820"
+      },
+      "state": "ready",
+      "target_digest": "b5471e7476c3a34cbe9414e3453e1c77fd169416070b73b3f158ef90502686b5"
     }
   }
 }
